@@ -82,7 +82,7 @@ const teacherProfiles=[
  'Nel 2023 ha preso parte al Sanremo Live Box durante il Festival di Sanremo, collaborando ad attività di produzione artistica, recording e live performance.',
  'La sua formazione comprende lo studio della Chitarra Classica presso il Conservatorio di Caltanissetta e della Chitarra Pop/Rock presso il Conservatorio “A. Scontrino” di Trapani.'
  ]},
- {slug:'valerio-ruvolo',name:'Valerio Ruvolo',bio:[
+ {slug:'valerio-ruvolo',name:'Valerio Ruvolo',hiddenCourses:['canto-plus'],bio:[
  "Valerio Ruvolo è docente di basso elettrico presso l’Accademia Amici del Canto.",
  "Ha completato il triennio a indirizzo Jazz presso il Conservatorio «Vincenzo Bellini» di Catania nel marzo 2021, con una votazione di 104/110. Ha proseguito gli studi a indirizzo Pop/Rock presso il Conservatorio «Arrigo Boito» di Parma, concludendo il percorso nel marzo 2024, con una votazione di 104/110.",
  "Prima di intraprendere gli studi in conservatorio, ha seguito lezioni private con il maestro Peppe Sferrazza. La partecipazione a masterclass e le esibizioni dal vivo gli hanno permesso di consolidare la padronanza dello strumento e di sviluppare la capacità di interagire con gli altri musicisti in ensemble."
@@ -90,7 +90,10 @@ const teacherProfiles=[
  {slug:'marcello-giordano',name:'Marcello Giordano'}
 ];
 function teacherPage(i){
- const teacher=teacherProfiles[i],ids=courseInfo.map((d,index)=>d[1].includes(teacher.name)?index:-1).filter(index=>index>=0);
+ const teacher=teacherProfiles[i];
+ const ids=courseInfo.flatMap(([slug,instructors],index)=>
+  instructors.includes(teacher.name)&&!teacher.hiddenCourses?.includes(slug)?[index]:[]
+ );
  return intro('Insegnanti',teacher.name,teachers.find(([name])=>name===teacher.name)[1])+`<section class="section"><a class="back-link" href="#insegnanti">Tutti gli insegnanti</a><div class="teacher-profile"><div>${teacherPortrait(teacher.name)}</div><div><h2>Biografia</h2>${teacher.bio?teacher.bio.map(text=>'<p>'+text+'</p>').join(''):'<p>La biografia del docente sarà disponibile prossimamente.</p>'}</div></div><h2 class="course-subheading">I corsi di ${teacher.name}</h2>${courseCollection(ids)}</section>`;
 }
 const teacherPhotos={'Martina Giordano':'images/teachers/martina-giordano.jpg','Marcello Lachina':'images/teachers/marcello-lachina.jpg','Valerio Ruvolo':'images/teachers/valerio-ruvolo.webp','Rino Giglio':'images/teachers/rino-giglio.jpg','Marcello Giordano':'images/teachers/marcello-giordano.jpg'};
