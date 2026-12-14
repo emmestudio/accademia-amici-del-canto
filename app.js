@@ -82,7 +82,11 @@ const teacherProfiles=[
  'Nel 2023 ha preso parte al Sanremo Live Box durante il Festival di Sanremo, collaborando ad attività di produzione artistica, recording e live performance.',
  'La sua formazione comprende lo studio della Chitarra Classica presso il Conservatorio di Caltanissetta e della Chitarra Pop/Rock presso il Conservatorio “A. Scontrino” di Trapani.'
  ]},
- {slug:'valerio-ruvolo',name:'Valerio Ruvolo'},
+ {slug:'valerio-ruvolo',name:'Valerio Ruvolo',bio:[
+ "Valerio Ruvolo è docente di basso elettrico presso l’Accademia Amici del Canto.",
+ "Ha completato il triennio a indirizzo Jazz presso il Conservatorio «Vincenzo Bellini» di Catania nel marzo 2021, con una votazione di 104/110. Ha proseguito gli studi a indirizzo Pop/Rock presso il Conservatorio «Arrigo Boito» di Parma, concludendo il percorso nel marzo 2024, con una votazione di 104/110.",
+ "Prima di intraprendere gli studi in conservatorio, ha seguito lezioni private con il maestro Peppe Sferrazza. La partecipazione a masterclass e le esibizioni dal vivo gli hanno permesso di consolidare la padronanza dello strumento e di sviluppare la capacità di interagire con gli altri musicisti in ensemble."
+ ]},
  {slug:'marcello-giordano',name:'Marcello Giordano'}
 ];
 function teacherPage(i){
